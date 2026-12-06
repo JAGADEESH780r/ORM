@@ -1,5 +1,7 @@
 # Django ORM Practical Exercise
-
+## DATE:25/11/2026
+## Name: JAGADEESH C
+## REG NO: 26019137
 ## College Canteen – Food Order Tracker
 
 ### Problem Statement
