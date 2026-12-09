@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Food Order Tracker</title>
+    <style>
+        body {
+            margin: 2rem 1rem;
+            color: #1f2937;
+            font-family: system-ui, sans-serif;
+        }
+        main { max-width: 56rem; margin: 0 auto; }
+        .table-container { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 0.65rem 0.8rem;
+            border: 1px solid #cbd5e1;
+            text-align: left;
+        }
+        thead { background: #e2e8f0; }
+        tbody tr:nth-child(even) { background: #f8fafc; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Food Order Tracker</h1>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Customer Name</th>
+                        <th scope="col">Food Item</th>
+                        <th scope="col">Quantity</th>
+                        <th scope="col">Price (₹)</th>
+                        <th scope="col">Is Delivered</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td>{{ order.customer_name }}</td>
+                        <td>{{ order.food_item }}</td>
+                        <td>{{ order.quantity }}</td>
+                        <td>{{ order.price }}</td>
+                        <td>{{ order.is_delivered|yesno:"Yes,No" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">No food orders found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>
